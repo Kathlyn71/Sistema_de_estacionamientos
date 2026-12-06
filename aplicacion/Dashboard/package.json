@@ -1,0 +1,15 @@
+{
+  "name": "smart-parking-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time Smart Parking Dashboard using MQTT over WebSockets",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "serve": "npx --yes http-server -p 8080 -c-1 .",
+    "dev": "npm run build && npm run serve"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Estacionamientos Inteligentes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="title">Estacionamientos Inteligentes</h1>
+          <span class="lot-id" id="lot-id">LOT: —</span>
+        </div>
+        <div class="header-right">
+          <div class="conn-status" id="conn-status" data-state="disconnected">
+            <span class="conn-dot" id="conn-dot"></span>
+            <span class="conn-text" id="conn-text">Disconnected</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Summary -->
+      <section class="summary" aria-label="Parking summary">
+        <div class="summary-card summary-card--primary">
+          <span class="summary-label">Disponibles</span>
+          <span class="summary-value" id="available-count">—</span>
+          <span class="summary-sub" id="available-sub">of — spaces</span>
+        </div>
+        <div class="summary-card summary-card--danger">
+          <span class="summary-label">Ocupados</span>
+          <span class="summary-value" id="occupied-count">—</span>
+          <span class="summary-sub" id="occupied-sub">&nbsp;</span>
+        </div>
+        <div class="summary-card summary-card--neutral">
+          <span class="summary-label">Sin datos</span>
+          <span class="summary-value" id="unknown-count">—</span>
+          <span class="summary-sub">status not received</span>
+        </div>
+        <div class="summary-card summary-card--neutral">
+          <span class="summary-label">Total</span>
+          <span class="summary-value" id="total-count">—</span>
+          <span class="summary-sub">espacios configurados</span>
+        </div>
+      </section>
+
+      <!-- Parking lot -->
+      <section class="lot-section" aria-label="Parking lot">
+        <div class="lot-toolbar">
+          <h2 class="lot-heading">Distribución de estacionamientos</h2>
+          <div class="legend" aria-label="Legend">
+            <span class="legend-item"
+              ><span class="legend-swatch swatch--available"></span>
+              Available</span
+            >
+            <span class="legend-item"
+              ><span class="legend-swatch swatch--occupied"></span>
+              Occupied</span
+            >
+            <span class="legend-item"
+              ><span class="legend-swatch swatch--unknown"></span> Unknown</span
+            >
+          </div>
+        </div>
+
+        <div class="lot" id="lot" role="list" aria-label="Parking spaces">
+          <!-- Spaces rendered by TypeScript -->
+        </div>
+      </section>
+
+      <!-- Analisis de datos (lo dibuja analisis.ts con datos de la API) -->
+      <section class="analysis-section" id="analisis" aria-label="Análisis de uso">
+        <h2 class="lot-heading">Análisis de uso</h2>
+        <div class="an-warning">Cargando análisis...</div>
+      </section>
+
+      <!-- Footer / status area -->
+      <footer class="footer">
+        <div class="footer-left">
+          <span class="footer-label">Última actualización:</span>
+          <span id="last-updated" class="footer-value">—</span>
+        </div>
+        <div class="footer-right">
+          <div
+            id="status-area"
+            class="status-area"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </div>
+      </footer>
+    </div>
+
+    <!--
+    The MQTT.js library is loaded from a CDN as a global (window.mqtt).
+    For production, consider bundling it locally or via npm to avoid CDN dependency.
+  -->
+    <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+
+    <!--
+    IMPORTANT: Load the COMPILED JavaScript, not the TypeScript source.
+    Compile app.ts -> app.js (see README / tsconfig.json).
+  -->
+    <script src="app.js"></script>
+    <script src="analisis.js"></script>
+  </body>
+</html>
